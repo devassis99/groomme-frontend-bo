@@ -2,7 +2,7 @@ import { apiRequest } from "./api-client";
 import { ApiError } from "./http";
 import { env } from "./env";
 import { useAuthStore } from "@/auth/auth-store";
-import type { BillingInterval } from "./billing-api";
+import type { BillingInterval, LinkLocale } from "./billing-api";
 
 /**
  * igroom-backend's /sales surface (src/modules/sales) — the sales
@@ -512,6 +512,8 @@ export interface CreateInviteInput {
   discountPct?: number | null;
   discountMonths?: number | null;
   seats?: number | null;
+  /** The owner's language: the email and text are written in it, and the link opens in it. Null = English email, their browser's language. */
+  locale?: LinkLocale | null;
   sendEmail: boolean;
   sendSms: boolean;
 }

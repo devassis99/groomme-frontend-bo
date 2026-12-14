@@ -15,6 +15,12 @@ import {
   type PaymentLinkDiscountType,
 } from "@/lib/billing-api";
 import { useAuthStore } from "@/auth/auth-store";
+import {
+  LINK_LANGUAGE_OPTIONS,
+  linkLanguageName,
+  toLocale,
+  useLinkLanguage,
+} from "@/lib/link-language";
 
 const CYCLE_OPTIONS: { value: BillingInterval; label: string }[] = [
   { value: "month", label: "Monthly" },
@@ -485,6 +491,9 @@ function CreatePaymentLinkModal({ open, onClose }: { open: boolean; onClose: () 
   const [discountType, setDiscountType] = useState<"" | PaymentLinkDiscountType>("");
   const [discountValue, setDiscountValue] = useState("");
   const [expiresInDays, setExpiresInDays] = useState<ExpiryDays>(DEFAULT_EXPIRY_DAYS);
+  // Shared with the page's Copy and with Convert to shop, and remembered:
+  // changing it here changes it there too.
+  const { language, setLanguage } = useLinkLanguage();
   const [results, setResults] = useState<BillingPaymentLink[] | null>(null);
 
   // The whole catalog, but only while this form is open: it needs every
@@ -575,6 +584,7 @@ function CreatePaymentLinkModal({ open, onClose }: { open: boolean; onClose: () 
         discountType: discountType || undefined,
         discountValue: discountValueOut,
         expiresInDays,
+        locale: toLocale(language),
       });
     },
     onSuccess: ({ paymentLinks }) => setResults(paymentLinks),
@@ -642,6 +652,9 @@ function CreatePaymentLinkModal({ open, onClose }: { open: boolean; onClose: () 
               stops as soon as a shop signs up with it.
               {results[0]?.discountType
                 ? " The discount is applied at checkout automatically."
+                : ""}
+              {results[0]?.locale
+                ? ` Signup and checkout open in ${linkLanguageName(results[0].locale)}.`
                 : ""}
             </p>
           </div>
@@ -754,6 +767,20 @@ function CreatePaymentLinkModal({ open, onClose }: { open: boolean; onClose: () 
             first. Each link is for one shop.
           </p>
 
+          <Field label="LANGUAGE">
+            <Select
+              label="Language"
+              size="lg"
+              value={language}
+              options={LINK_LANGUAGE_OPTIONS}
+              onChange={setLanguage}
+            />
+          </Field>
+          <p className="-mt-3 m-0 font-sans text-[12px] text-bo-muted-5">
+            The shop's signup screens, Stripe's checkout page and their receipts open in this
+            language. They can still switch it on the way.
+          </p>
+
           {createLinks.isError && (
             <p className="m-0 font-sans text-xs text-bo-danger">
               {errorMessage(createLinks.error, "Failed to create the payment link.")}
@@ -796,9 +823,12 @@ function CopyLinkButton({ priceDbId }: { priceDbId: string }) {
   // copy, so whoever sends it can tell the shop how long they have. (Not
   // in the label: the actions column has room for "Copied!" and no more.)
   const [copiedUntil, setCopiedUntil] = useState<string | null>(null);
+  // The page's "Links open in" choice (see PlansPage).
+  const language = useLinkLanguage((s) => s.language);
+  const languageName = linkLanguageName(language);
 
   const copyLink = useMutation({
-    mutationFn: () => billingApi.createCopyLink(priceDbId),
+    mutationFn: () => billingApi.createCopyLink(priceDbId, toLocale(language)),
     onSuccess: async ({ paymentLink }) => {
       try {
         await navigator.clipboard.writeText(paymentLink.url);
@@ -819,8 +849,8 @@ function CopyLinkButton({ priceDbId }: { priceDbId: string }) {
         copyLink.isError
           ? errorMessage(copyLink.error, "Failed to generate link.")
           : copiedUntil
-            ? `Copied — this link works for one shop until ${copiedUntil}`
-            : "Copy a new signup link for this plan — for one shop, with this price already chosen. It expires, and stops working once that shop has signed up."
+            ? `Copied — this link${languageName ? ` opens in ${languageName},` : ""} works for one shop until ${copiedUntil}`
+            : `Copy a new signup link for this plan${languageName ? `, in ${languageName}` : ""} — for one shop, with this price already chosen. It expires, and stops working once that shop has signed up.`
       }
       className={`whitespace-nowrap font-sans text-xs font-semibold ${copyLink.isError ? "text-bo-danger" : "text-bo-stripe"}`}
     >
@@ -964,6 +994,7 @@ export function PlansPage() {
   const [nextMotion, setNextMotion] = useState<RowsMotion>("fade");
   const [newProductOpen, setNewProductOpen] = useState(false);
   const [createLinkOpen, setCreateLinkOpen] = useState(false);
+  const { language: linkLanguage, setLanguage: setLinkLanguage } = useLinkLanguage();
   const [addPriceTarget, setAddPriceTarget] = useState<AddPriceTarget | null>(null);
 
   const rowsParams = useMemo(
@@ -1203,7 +1234,20 @@ export function PlansPage() {
           </p>
         </div>
         {canManage && (
-          <div className="flex gap-2.5">
+          <div className="flex items-center gap-2.5">
+            {/* The language every link made here opens in — Copy on each
+                row and the Create Payment Link modal. Remembered on this
+                device; see lib/link-language.ts. */}
+            <div className="flex items-center gap-2">
+              <span className="font-sans text-xs text-bo-muted-5">Links open in</span>
+              <Select
+                label="Language new links open in"
+                size="sm"
+                value={linkLanguage}
+                options={LINK_LANGUAGE_OPTIONS}
+                onChange={setLinkLanguage}
+              />
+            </div>
             <button
               type="button"
               onClick={() => setCreateLinkOpen(true)}

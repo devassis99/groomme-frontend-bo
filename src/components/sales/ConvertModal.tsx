@@ -10,6 +10,12 @@ import {
   primaryButtonClass,
   secondaryButtonClass,
 } from "./SalesUi";
+import {
+  LINK_LANGUAGE_OPTIONS,
+  toLocale,
+  useLinkLanguage,
+  type LinkLanguage,
+} from "@/lib/link-language";
 
 type OfferKey = "standard" | "trial30" | "trial30_20x3" | "trial30_50x3" | "custom";
 
@@ -129,6 +135,8 @@ export function ConvertModal({ lead, onClose }: { lead: Lead | null; onClose: ()
   const [sendEmail, setSendEmail] = useState(true);
   const [sendSms, setSendSms] = useState(true);
   const [showQr, setShowQr] = useState(false);
+  // The owner's language — remembered, and shared with the Plans page's links.
+  const { language, setLanguage } = useLinkLanguage();
   const [result, setResult] = useState<InviteResult | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -181,6 +189,7 @@ export function ConvertModal({ lead, onClose }: { lead: Lead | null; onClose: ()
         discountPct: terms.pct || null,
         discountMonths: terms.pct ? terms.months : null,
         seats: lead?.chairs && lead.chairs > 0 ? lead.chairs : null,
+        locale: toLocale(language),
         sendEmail: sendEmail && !!email.trim(),
         sendSms: sendSms && !!phone,
       }),
@@ -291,6 +300,23 @@ export function ConvertModal({ lead, onClose }: { lead: Lead | null; onClose: ()
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="flex flex-col gap-1.5 sm:col-span-2">
+              <span className={labelClass}>Owner's language</span>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as LinkLanguage)}
+                className={inputClass}
+              >
+                {LINK_LANGUAGE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.value ? o.label : "Their browser's language (English email)"}
+                  </option>
+                ))}
+              </select>
+              <span className="font-sans text-[12px] text-bo-muted-4">
+                The email and text are written in it, and signup and checkout open in it.
+              </span>
             </label>
           </div>
           {offer === "custom" && (

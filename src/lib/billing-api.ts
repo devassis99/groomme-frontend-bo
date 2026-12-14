@@ -110,7 +110,12 @@ export interface BillingPaymentLink {
   /** When a shop signed up through it — a link works for one shop, so it's dead to anyone else after this. */
   usedAt: string | null;
   isActive: boolean;
+  /** The language the link opens in (`?lang=` on the URL). Null = the visitor's browser language. */
+  locale?: LinkLocale | null;
 }
+
+/** The tenant app's language codes — see lib/link-language.ts. */
+export type LinkLocale = "en" | "pt-BR" | "es" | "fr" | "ar";
 
 export interface CreatePaymentLinkInput {
   productId: string;
@@ -122,6 +127,8 @@ export interface CreatePaymentLinkInput {
   discountValue?: number;
   /** 1–90. Omitted = the server's default (7 days unless SIGNUP_LINK_TTL_DAYS says otherwise). Links always expire. */
   expiresInDays?: number;
+  /** The language the shop signs up in. Null/omitted = their browser's. */
+  locale?: LinkLocale | null;
 }
 
 /**
@@ -184,8 +191,9 @@ export const billingApi = {
     }),
 
   /** The price row's "Copy" action — a new tenant-app signup link (/join/<token>) for this price on every call: one link, one shop, and it expires. */
-  createCopyLink: (priceId: string) =>
+  createCopyLink: (priceId: string, locale: LinkLocale | null = null) =>
     apiRequest<{ paymentLink: BillingPaymentLink }>(`/billing/prices/${priceId}/payment-link`, {
       method: "POST",
+      body: { locale },
     }),
 };

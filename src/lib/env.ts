@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Single source of truth for build-time env vars, mirroring the pattern
- * in igroom-backend/src/config/env.ts — fail loudly at startup with a
+ * in groomme-backend/src/config/env.ts — fail loudly at startup with a
  * clear message instead of a confusing runtime error the first time
  * something tries to read an unset value.
  *

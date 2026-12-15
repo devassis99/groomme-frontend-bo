@@ -1,13 +1,13 @@
-# igroom-frontend-bo
+# groomme-frontend-bo
 
-React + TypeScript back office for igroom, talking to `igroom-backend`'s Google OAuth + mandatory
+React + TypeScript back office for GroomMe, talking to `groomme-backend`'s Google OAuth + mandatory
 TOTP MFA auth flow.
 
 ## Stack, and why
 
 | Concern | Choice | Why |
 |---|---|---|
-| Package manager | **pnpm** | Same as `igroom-backend` — one lockfile format, one mental model across the codebase. Content-addressable store makes installs fast and disk-cheap; strict `node_modules` linking catches phantom imports (packages used but not declared) that npm/yarn hoisting hides. |
+| Package manager | **pnpm** | Same as `groomme-backend` — one lockfile format, one mental model across the codebase. Content-addressable store makes installs fast and disk-cheap; strict `node_modules` linking catches phantom imports (packages used but not declared) that npm/yarn hoisting hides. |
 | Build tool | **Vite** | Native-ESM dev server (near-instant start, HMR that doesn't re-bundle the world), Rollup-based production build with real tree-shaking and code splitting. The standard choice for a React SPA in 2025+; CRA is dead, plain webpack is strictly more config for less speed here. |
 | Linting/formatting | **oxlint + oxfmt** | Same tools as the backend (`.oxlintrc.json`/`.oxfmtrc.json` here mirror the backend's), so `oxlint --fix` habits transfer directly. Both are Rust-based (Oxc project) — oxlint alone is commonly 50–100x faster than ESLint on a codebase this size, which matters most in the pre-commit hook and CI, not just locally. Added the `react`, `react-perf`, and `jsx-a11y` plugins on top of the backend's set, since those categories don't exist in a Node backend. |
 | Language | **TypeScript, strict** | `strict: true` plus `noUncheckedIndexedAccess` — matches the backend's rigor. `verbatimModuleSyntax` forces type-only imports to say so explicitly, which keeps Vite's per-file transpilation (no full type-checker in the build step) safe. |
@@ -15,12 +15,12 @@ TOTP MFA auth flow.
 | Server state | **TanStack Query** | Caching, dedup, retry/backoff, and background refetch for anything hitting the backend beyond auth. Tuned defaults in `src/lib/query-client.ts` (30s staleTime, no retry on 401/403/404) instead of the out-of-the-box public-website defaults. |
 | Client state | **Zustand** | One small store for the auth session (`src/auth/auth-store.ts`). No provider boilerplate, no unnecessary re-renders — appropriate for state this narrow; reach for something heavier only if/when there's a real reason to. |
 | Styling | **Tailwind CSS v4** | Zero-runtime, tiny production CSS, and the CSS-variable design tokens in `src/styles/index.css` are the intended seam for dropping in the actual Claude Design system once it's pulled in — retheme from one file, not component-by-component. |
-| Auth | **@react-oauth/google** | Thin, well-maintained wrapper around Google Identity Services — gets an ID token client-side, which is exactly what `igroom-backend`'s `POST /auth/google` expects to verify. |
+| Auth | **@react-oauth/google** | Thin, well-maintained wrapper around Google Identity Services — gets an ID token client-side, which is exactly what `groomme-backend`'s `POST /auth/google` expects to verify. |
 | Tests | **Vitest + Testing Library** | Shares Vite's config/transform pipeline (no separate ts-jest setup to keep in sync), Jest-compatible API. |
 
 ## The auth flow this implements
 
-Reverse-engineered from `igroom-backend/src/{routes,controllers,services}/auth*`:
+Reverse-engineered from `groomme-backend/src/{routes,controllers,services}/auth*`:
 
 1. `LoginPage` gets a Google ID token client-side, sends it to `POST /auth/google`. That endpoint
    never creates a user — only a pre-provisioned `bo_users` row can log in — and returns either
@@ -50,7 +50,7 @@ httpOnly, `SameSite` cookie instead.
 ```bash
 cp .env.example .env
 # fill in VITE_API_BASE_URL and VITE_GOOGLE_CLIENT_ID (must match
-# igroom-backend's GOOGLE_CLIENT_ID exactly — same OAuth client)
+# groomme-backend's GOOGLE_CLIENT_ID exactly — same OAuth client)
 
 pnpm install
 pnpm dev
@@ -83,13 +83,13 @@ Overview, Usage & Notifications, Shops/Accounts, Plans, Billing, Bookings & Wait
 Tickets, Referrals & Rewards, Platform Settings) are built out — stat cards, charts
 (`MiniLineChart.tsx`, `DonutChart.tsx`), tables, and the settings list all match their frames.
 Shops/Accounts and the shop-derived half of Overview are live (see below); the remaining pages
-still show the mockup's own illustrative figures, since igroom-backend has no
+still show the mockup's own illustrative figures, since groomme-backend has no
 metrics/usage/support endpoints behind them yet, and each of those is labelled as sample data on
 the page itself. `src/lib/sample-data.ts` is what's left of that — just the Plans price table now.
 Platform Settings' rows are still inert (no target screens exist to link to).
 
 **Shops / Accounts** (`ShopsPage.tsx` + `src/lib/shops-api.ts`) is wired end to end to
-igroom-backend's `/shops/*` routes (`src/modules/shops`). Search, status/plan filtering, sorting
+groomme-backend's `/shops/*` routes (`src/modules/shops`). Search, status/plan filtering, sorting
 and paging are all server round trips rather than client-side array work: seats (active staff)
 and MRR (price ÷ billing cadence) are computed in SQL, so filtering or sorting one page of 25 in
 the browser would give the wrong answer for every other page. `keepPreviousData` holds the last
@@ -118,7 +118,7 @@ the detail page can both open them without either importing the other.
 (`src/components/shops/SupportSessionSection.tsx`, gated on `shops.impersonate`), which mints
 a single-use ticket and opens the shop's own tenant app in a new tab, signed in as their
 Owner — or as a specific staff member, when the bug being chased is permission-shaped. The
-session is **read-only**: igroom-backend refuses every non-GET on a support token at the
+session is **read-only**: groomme-backend refuses every non-GET on a support token at the
 middleware layer, so this is enforced by the API rather than by hiding buttons. The link is
 deliberately not auto-opened via `window.open()` — that call lands after an `await`, which
 popup blockers swallow, and because the ticket is single-use an auto-open that *did* work
@@ -143,7 +143,7 @@ mockup doesn't show what triggers Add Price, so it's wired to a "+ Price" action
 row's product name — the table's own "LINK" column was needed for the per-price "Copy" action the
 mockup does show. "Copy" (per row) and "Copy Link" (in the modal) both do a real
 `navigator.clipboard.writeText`, since that's genuine client-side behavior with no backend
-required; the link text itself (`pay.igroom.io/c/<product-slug>?...`) is illustrative — igroom
+required; the link text itself (`pay.groomme.io/c/<product-slug>?...`) is illustrative — GroomMe
 backend has no Stripe integration yet, and the modal's fields don't submit anywhere ("Generate
 Link" just closes the modal, matching "Create Product"/"Create Price" elsewhere on this page).
 **Billing** (`BillingPage.tsx`) kept the renewals/failed-payments half of what used to be the

@@ -132,7 +132,7 @@ export interface CreatePaymentLinkInput {
 }
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's /billing/* routes
+ * Thin, 1:1 wrappers around groomme-backend's /billing/* routes
  * (src/modules/billing/billing.routes.ts) — same pattern as
  * src/auth/auth-api.ts. Every call here goes through apiRequest, so it's
  * bearer-token authenticated and gets the automatic 401 refresh-and-retry;

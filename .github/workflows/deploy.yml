@@ -19,8 +19,8 @@ concurrency:
 
 env:
   AWS_REGION: us-east-1
-  S3_BUCKET: igroom-app-bo
-  SECRETS_MANAGER_SECRET_ID: igroom/frontend-bo
+  S3_BUCKET: groomme-app-bo
+  SECRETS_MANAGER_SECRET_ID: groomme/frontend-bo
 
 permissions:
   # OIDC, so there are no AWS keys in the repository.
@@ -47,7 +47,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/igroomGithubDeployRole
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/groommeGithubDeployRole
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Fetch build-time configuration

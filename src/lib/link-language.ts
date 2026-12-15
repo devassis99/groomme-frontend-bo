@@ -6,7 +6,7 @@ import type { SelectOption } from "@/components/ui/Select";
  * The language an invite link opens in — the tenant app's own language
  * codes. The link carries it as `?lang=`, so the shop signs up in that
  * language from the first screen, and Stripe's checkout page, receipts
- * and invoices follow (igroom-backend shared/locales.ts). A sales invite's
+ * and invoices follow (groomme-backend shared/locales.ts). A sales invite's
  * email and text are written in it too.
  *
  * "" sends no language: the tenant app goes by the visitor's own

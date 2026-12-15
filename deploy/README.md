@@ -5,14 +5,14 @@ CloudFront comes later; everything below is written so that adding it changes
 the bucket's permissions and nothing else.
 
 ```
-push to main → pnpm lint, test → fetch igroom/frontend-bo → .env.production
+push to main → pnpm lint, test → fetch groomme/frontend-bo → .env.production
              → pnpm build → s3 sync assets/ → s3 cp index.html
 ```
 
 ## The bucket
 
 ```bash
-export REGION=eu-west-1 BUCKET=igroom-app-bo
+export REGION=eu-west-1 BUCKET=groomme-app-bo
 
 aws s3 mb "s3://$BUCKET" --region "$REGION"
 
@@ -48,15 +48,15 @@ aws s3api put-bucket-policy --bucket "$BUCKET" --policy '{
 
 The site is then at `http://$BUCKET.s3-website-$REGION.amazonaws.com`. Note
 `http` — a website endpoint cannot do HTTPS. That is the main reason to put
-CloudFront in front sooner rather than later, along with `admin.igroom.app`.
+CloudFront in front sooner rather than later, along with `admin.groomme.io`.
 
 ## The secret
 
 One secret per app, holding only what the browser needs: `VITE_API_BASE_URL`, `VITE_GOOGLE_CLIENT_ID`.
 
 ```bash
-aws secretsmanager create-secret --name igroom/frontend-bo --secret-string '{
-  "VITE_API_BASE_URL": "https://api.igroom.app",
+aws secretsmanager create-secret --name groomme/frontend-bo --secret-string '{
+  "VITE_API_BASE_URL": "https://api.groomme.io",
   "VITE_GOOGLE_CLIENT_ID": "...apps.googleusercontent.com"
 }'
 ```
@@ -75,11 +75,11 @@ the API.
 ## IAM
 
 The workflow authenticates with OIDC, so there are no AWS keys in the repo. The
-same `igroomGithubDeployRole` the backend uses can serve all four repositories —
+same `groommeGithubDeployRole` the backend uses can serve all four repositories —
 its trust policy needs a subject condition per repo — and for this one it needs:
 
-- `secretsmanager:GetSecretValue` on the `igroom/frontend-bo` ARN
-- `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::igroom-app-bo` and `/*`
+- `secretsmanager:GetSecretValue` on the `groomme/frontend-bo` ARN
+- `s3:PutObject`, `s3:ListBucket` on `arn:aws:s3:::groomme-app-bo` and `/*`
 - `cloudfront:CreateInvalidation`, once there is a distribution
 
 Repository secret: `AWS_ACCOUNT_ID`. Region and bucket are in the workflow's

@@ -2,7 +2,7 @@
  * Illustrative figures lifted from Backoffice.dc.html, not live data.
  *
  * The shop list that used to live here is gone — Shops/Accounts and
- * Overview both read the real thing now (igroom-backend's /shops
+ * Overview both read the real thing now (groomme-backend's /shops
  * endpoints, via src/lib/shops-api.ts). What's left is the Plans page's
  * price table, which still has no backing endpoint of its own.
  */

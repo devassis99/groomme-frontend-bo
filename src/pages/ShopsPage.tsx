@@ -117,7 +117,7 @@ function SortableHeader({
 
 /**
  * Shops / Accounts — Backoffice.dc.html's B3 frame, wired to
- * igroom-backend's /shops endpoints (src/modules/shops).
+ * groomme-backend's /shops endpoints (src/modules/shops).
  *
  * Search, filtering, sorting and paging are all server-side round trips
  * rather than client-side array work: seats and MRR are computed in SQL

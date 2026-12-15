@@ -12,7 +12,7 @@ interface LocationState {
 
 /**
  * Not a frame in Backoffice.dc.html (the mockup only shows the returning-
- * user code challenge, B0.5) — igroom-backend requires MFA enrollment
+ * user code challenge, B0.5) — groomme-backend requires MFA enrollment
  * before a first-time login ever gets a real session, so this screen has
  * to exist. Built in the same visual language as B0.5/B0 rather than
  * improvising a different style: same card, same OTP boxes, same button.

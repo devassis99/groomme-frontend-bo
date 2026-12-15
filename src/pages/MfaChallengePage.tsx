@@ -11,8 +11,8 @@ interface LocationState {
 
 /**
  * Matches Backoffice.dc.html's B0.5 frame. One copy deviation from the
- * mockup: it says "We sent a 6-digit code to a****n@igroom.io" (an
- * SMS/email-delivered code), but igroom-backend uses TOTP — the code
+ * mockup: it says "We sent a 6-digit code to a****n@groomme.io" (an
+ * SMS/email-delivered code), but groomme-backend uses TOTP — the code
  * comes from an authenticator app, nothing is sent — so the copy here
  * reflects that instead. No "Resend code" link for the same reason.
  */

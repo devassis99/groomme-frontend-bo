@@ -125,7 +125,7 @@ const SALES_TABS: Array<{ to: string; label: string; icon: NavIconComponent; als
 ];
 
 /** Remembers, per browser, whether the desktop sidebar was left collapsed. */
-const SIDEBAR_COLLAPSED_KEY = "igroom-bo-sidebar-collapsed";
+const SIDEBAR_COLLAPSED_KEY = "groomme-bo-sidebar-collapsed";
 
 function readCollapsed(): boolean {
   try {

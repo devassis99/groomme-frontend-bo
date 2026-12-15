@@ -10,7 +10,7 @@ import { Wordmark } from "@/components/brand/Logo";
  * mockup draws a custom "Sign in with Google" button, but Google's
  * Identity Services library only lets you theme its own rendered button
  * (outline/pill, here) — a fully custom-styled button can't produce the
- * ID token igroom-backend's POST /auth/google verifies. Everything else
+ * ID token groomme-backend's POST /auth/google verifies. Everything else
  * (card, copy, spacing, colors, fonts) is exact.
  */
 export function LoginPage() {
@@ -69,7 +69,7 @@ export function LoginPage() {
         </div>
 
         <p className="m-0 text-center font-sans text-[12px] text-bo-muted-6">
-          Access restricted to authorized iGroom staff Google accounts. All sign-ins are logged.
+          Access restricted to authorized GroomMe staff Google accounts. All sign-ins are logged.
         </p>
 
         {error && (

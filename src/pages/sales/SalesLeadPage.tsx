@@ -105,7 +105,7 @@ function Timeline({ entries }: { entries: TimelineEntry[] }) {
             </div>
             <p className="m-0 mb-1 font-sans text-[12px] text-bo-muted-4">
               {dayAndTime(t.scheduledAt ?? t.occurredAt)}
-              {t.by ? ` · ${t.by.shortName}` : " · iGroom"}
+              {t.by ? ` · ${t.by.shortName}` : " · GroomMe"}
             </p>
             {t.body && (
               <p className="m-0 font-sans text-[14px] leading-[1.45] whitespace-pre-line text-bo-muted-1">

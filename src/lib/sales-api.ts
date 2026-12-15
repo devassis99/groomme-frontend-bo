@@ -5,7 +5,7 @@ import { useAuthStore } from "@/auth/auth-store";
 import type { BillingInterval, LinkLocale } from "./billing-api";
 
 /**
- * igroom-backend's /sales surface (src/modules/sales) — the sales
+ * groomme-backend's /sales surface (src/modules/sales) — the sales
  * pipeline. Types mirror what the services return; the backend's
  * sales.rules.ts is where every rule behind them is written down.
  */

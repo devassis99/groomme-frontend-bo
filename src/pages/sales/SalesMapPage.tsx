@@ -160,7 +160,7 @@ export function SalesMapPage() {
                       ]
                         .filter(Boolean)
                         .join(" · ") ||
-                        (selected.kind === "shop" ? "On iGroom — not from a lead" : "")}
+                        (selected.kind === "shop" ? "On GroomMe — not from a lead" : "")}
                     </span>
                     {selected.nextFollowUpAt && (
                       <span className="font-sans text-[12px]">

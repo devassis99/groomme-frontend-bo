@@ -46,7 +46,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   const payload = isJson ? await response.json().catch(() => undefined) : undefined;
 
   if (!response.ok) {
-    // igroom-backend's errorHandler shapes failures as `{ error: string }`,
+    // groomme-backend's errorHandler shapes failures as `{ error: string }`,
     // not `{ message: string }` — reading only `message` meant every error
     // here fell back to "Request to … failed with status 401", hiding
     // messages like "Invalid authentication code" or "Too many wrong

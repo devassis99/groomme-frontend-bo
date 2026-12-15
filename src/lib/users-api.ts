@@ -50,7 +50,7 @@ export interface PermissionCatalogEntry {
 }
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's /users/* routes
+ * Thin, 1:1 wrappers around groomme-backend's /users/* routes
  * (src/modules/auth/users.routes.ts) — same pattern as
  * src/lib/billing-api.ts. Every call is bearer-token authenticated via
  * apiRequest and is itself permission-gated server-side (users.view /
@@ -77,7 +77,7 @@ export const usersApi = {
 };
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's /roles/* routes
+ * Thin, 1:1 wrappers around groomme-backend's /roles/* routes
  * (src/modules/auth/roles.routes.ts).
  */
 export const rolesApi = {

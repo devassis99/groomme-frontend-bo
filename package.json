@@ -1,8 +1,8 @@
 {
-  "name": "igroom-frontend-bo",
+  "name": "groomme-frontend-bo",
   "version": "0.1.0",
   "private": true,
-  "description": "React + TypeScript back-office frontend for igroom",
+  "description": "React + TypeScript back-office frontend for GroomMe",
   "license": "MIT",
   "type": "module",
   "engines": {

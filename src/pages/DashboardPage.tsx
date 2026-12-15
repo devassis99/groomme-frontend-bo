@@ -11,7 +11,7 @@ import { shopsApi, formatCents, SHOP_STATUS_LABEL, SHOP_STATUS_TONE } from "@/li
  * The bottom half is real: "Top shops by revenue" and the shop-derived
  * stat tiles come from GET /shops (sorted by MRR) and GET /shops/summary.
  * The rest — revenue trend, bookings, churn, walk-ins, support tickets —
- * is still the mockup's own illustrative figures, because igroom-backend
+ * is still the mockup's own illustrative figures, because groomme-backend
  * has no metrics/reporting endpoint behind them yet. Each one is labelled
  * so nobody mistakes a placeholder for a measurement.
  */

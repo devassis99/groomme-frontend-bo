@@ -2,7 +2,7 @@ import { request } from "@/lib/http";
 import type { GoogleLoginOutcome, MeDetails, MfaSetupDetails, TokenPair } from "./types";
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's /auth/* routes
+ * Thin, 1:1 wrappers around groomme-backend's /auth/* routes
  * (src/routes/auth.routes.ts). Kept separate from the resource-level API
  * client because these calls happen *before* an access token exists (or,
  * for the MFA steps, are authenticated with a short-lived flow token

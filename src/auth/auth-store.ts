@@ -40,7 +40,7 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       accessToken: null,
-      // Deliberate trade-off: igroom-backend issues the refresh token in
+      // Deliberate trade-off: groomme-backend issues the refresh token in
       // the JSON body rather than an httpOnly cookie (see auth.controller.ts),
       // so there is no XSS-proof place to put it client-side. Persisting it
       // is what lets a returning user skip re-authenticating with Google +
@@ -69,7 +69,7 @@ export const useAuthStore = create<AuthState>()(
       hasPermission: (key) => get().permissions.includes(key),
     }),
     {
-      name: "igroom-bo-auth",
+      name: "groomme-bo-auth",
       partialize: (state) => ({ refreshToken: state.refreshToken }),
     },
   ),

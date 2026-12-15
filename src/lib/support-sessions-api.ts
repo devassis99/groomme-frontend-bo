@@ -53,7 +53,7 @@ export interface StartSupportSessionInput {
 }
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's support-session routes
+ * Thin, 1:1 wrappers around groomme-backend's support-session routes
  * (src/modules/support-sessions). Starting and ending take the
  * shops.impersonate permission server-side; reading the audit trail only
  * takes shops.view, deliberately — the log is the accountability

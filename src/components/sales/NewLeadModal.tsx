@@ -35,7 +35,7 @@ function describeMatch(m: DuplicateMatch): string {
     .join(", ");
   const whose =
     m.kind === "shop"
-      ? "Already on iGroom"
+      ? "Already on GroomMe"
       : m.ownerName
         ? `Owned by ${m.ownerName}`
         : "In the unassigned pool";

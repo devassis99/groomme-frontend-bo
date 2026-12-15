@@ -1,7 +1,7 @@
 import { apiRequest } from "./api-client";
 import type { BillingInterval } from "./billing-api";
 
-/** Mirrors igroom-backend's account_status enum (db/schema/accounts.ts). */
+/** Mirrors groomme-backend's account_status enum (db/schema/accounts.ts). */
 export type ShopStatus = "trial" | "active" | "past_due" | "suspended" | "cancelled";
 
 /**
@@ -162,7 +162,7 @@ function buildQuery(params: ListShopsParams): string {
 }
 
 /**
- * Thin, 1:1 wrappers around igroom-backend's /shops/* routes
+ * Thin, 1:1 wrappers around groomme-backend's /shops/* routes
  * (src/modules/shops/shops.routes.ts) — same pattern as
  * src/lib/users-api.ts. Every call is bearer-token authenticated via
  * apiRequest and is itself permission-gated server-side (shops.view for

@@ -1,4 +1,4 @@
-/** Mirrors igroom-backend's req.boUser shape (src/middleware/require-auth.ts), plus mfaEnabled from GET /auth/me. */
+/** Mirrors groomme-backend's req.boUser shape (src/middleware/require-auth.ts), plus mfaEnabled from GET /auth/me. */
 export interface BoUser {
   id: string;
   roleId: string;
@@ -18,7 +18,7 @@ export interface TokenPair {
   refreshToken: string;
 }
 
-/** Response shape of POST /auth/google (igroom-backend LoginOutcome). */
+/** Response shape of POST /auth/google (groomme-backend LoginOutcome). */
 export type GoogleLoginOutcome =
   | { status: "mfa_setup_required"; setupToken: string }
   | { status: "mfa_challenge_required"; challengeToken: string };
